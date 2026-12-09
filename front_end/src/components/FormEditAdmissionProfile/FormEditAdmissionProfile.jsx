@@ -670,7 +670,7 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                                         <span className={cx('text-red-600 mr-1')}>*</span>
                                         Hộ khẩu thường trú
                                     </label>
-                                    <div className={cx('content-full-item')}>
+                                    <div className={cx('content-full-item', 'content-grid-2')}>
                                         <div className={cx('content-howtel-tinh')}>
                                             <select
                                                 name='MaTinh'
@@ -706,7 +706,7 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                                                 <p className={cx('message')}> </p>
                                             }
                                         </div>
-                                        <div className={cx('content-howtel-huyen')}>
+                                        {/* <div className={cx('content-howtel-huyen')}>
                                             <select
                                                 name='MaQuanHuyen'
                                                 id='Huyen'
@@ -743,7 +743,7 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                                                 </p> :
                                                 <p className={cx('message')}> </p>
                                             }
-                                        </div>
+                                        </div> */}
                                         <div className={cx('content-howtel-xa')}>
                                             <select
                                                 name='MaPhuongXa'
@@ -869,7 +869,7 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                                 <div className={cx('content-infor')}>
                                     <label htmlFor='thpt/huyen' className={cx('content-item-label')}>
                                         <span className={cx('text-red-600 mr-1')}>*</span>
-                                        Quận / Huyện
+                                        Xã / PHƯỜNG
                                     </label>
                                     <select
                                         id='thpt/huyen'

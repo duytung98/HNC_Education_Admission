@@ -340,7 +340,7 @@ function FormLookupAdmissionProfile() {
                             <div className={cx('content-infor')}>
                                 <label className={cx('content-item-label')}>
                                     <span className={cx('text-red-600 mr-1')}>*</span>
-                                    Quận / Huyện
+                                    Xã / PHƯỜNG
                                 </label>
                                 <p className={cx('content-item-input')}>{tenHuyenTHPT}</p>
                                 <p className={cx('message')}></p>

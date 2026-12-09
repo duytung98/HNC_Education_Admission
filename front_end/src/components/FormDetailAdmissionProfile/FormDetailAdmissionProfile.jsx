@@ -261,15 +261,15 @@ const FormDetailAdmissionProfile = ({ maHS, onClose, onShowEdit, handleUpdateSta
                                 <label htmlFor="Tinh" className={cx('content-item-label')}>
                                     Hộ khẩu thường trú
                                 </label>
-                                <div className={cx('content-full-item')}>
+                                <div className={cx('content-full-item','content-grid-2')}>
                                     <div className={cx('content-howtel-tinh')}>
                                         <p className={cx('content-item-input')}>{tenTinh}</p>
                                         <p className={cx('message')}> </p>
                                     </div>
-                                    <div className={cx('content-howtel-huyen')}>
+                                    {/* <div className={cx('content-howtel-huyen')}>
                                         <p className={cx('content-item-input')}>{tenHuyen}</p>
                                         <p className={cx('message')}> </p>
-                                    </div>
+                                    </div> */}
                                     <div className={cx('content-howtel-xa')}>
                                         <p className={cx('content-item-input')}>{tenXa}</p>
                                         <p className={cx('message')}> </p>
@@ -302,7 +302,7 @@ const FormDetailAdmissionProfile = ({ maHS, onClose, onShowEdit, handleUpdateSta
                             </div>
                             <div className={cx('content-infor')}>
                                 <label className={cx('content-item-label')}>
-                                    Quận / Huyện
+                                    Xã / PHƯỜNG
                                 </label>
                                 <p className={cx('content-item-input')}>{tenHuyenTHPT}</p>
                                 <p className={cx('message')}></p>
