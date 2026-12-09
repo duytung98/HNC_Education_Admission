@@ -6,6 +6,7 @@ use App\Http\Controllers\CanboController;
 use App\Http\Controllers\NganhController;
 use App\Http\Controllers\HoSoXetTuyenController;
 use App\Http\Controllers\TinhController;
+use App\Http\Controllers\TruongTHPTController;
 use App\Http\Controllers\XaController;
 use App\Http\Controllers\XetTuyenClientController;
 
@@ -56,3 +57,4 @@ Route::prefix('canbo')->middleware('api')->group(function () {
 //Ds Nganh
 Route::get('tinh', [TinhController::class, 'getTinh']);
 Route::get('xa/{id}', [XaController::class, 'getXa']);
+Route::get('truong-thpt/{maTinh}/{maXa}', [TruongTHPTController::class, 'getTruongTHPT']);

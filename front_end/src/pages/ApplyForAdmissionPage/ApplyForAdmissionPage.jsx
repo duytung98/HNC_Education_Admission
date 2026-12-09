@@ -13,7 +13,7 @@ import { ArrowUp, UploadIcon } from "~/components/Icon";
 import styles from "./ApplyForAdmissionPage.module.scss";
 
 import {
-  getNationListService, getCityListService, getMajorListService, getDistrictListService,
+  getNationListService, getCityListService, getMajorListService,
   getCommunelistService, getCityListOfSchoolService, getDistrictListOfSchoolService,
   getSchoollistService, registerProfile,
 } from "~/services";
@@ -33,7 +33,6 @@ function ApplyForAdmissionPage() {
 
   const [cityList, setCityList] = useState([]);
   const [majors, setMajors] = useState([]);
-  const [districtList, setDistrictList] = useState([]);
 
   const [citysOfSchool, setCitysOfSchool] = useState([]);
   const [districtsOfSchool, setDistrictsOfSchool] = useState([]);
@@ -41,7 +40,6 @@ function ApplyForAdmissionPage() {
   const [schoolList, setSchoolList] = useState([]);
 
   const [maTinh, setMaTinh] = useState('');
-  const [maHuyen, setMaHuyen] = useState('');
   const [maXa, setMaXa] = useState('');
   const [maTinhTHPT, setMaTinhTHPT] = useState('');
   const [MaHuyenTHPT, setMaHuyenTHPT] = useState('');
@@ -107,30 +105,14 @@ function ApplyForAdmissionPage() {
     getCityList();
   }, [navigate]);
 
-  //Call api lấy danh sách huyện của tỉnh
+  //Call api lấy danh sách xã/phường của tỉnh
   useEffect(() => {
-    const getDistrictList = async () => {
-      try {
-        const data = (await getDistrictListService(maTinh)) || [];
-        const dataFormated = data.map((item) => {
-          return {
-            value: item?.ma,
-            label: item?.tenDonVi
-          }
-        })
-        setDistrictList(dataFormated);
-      } catch (e) {
-        navigate('/500-ServerError');
-      }
-    };
-    getDistrictList();
-  }, [maTinh, navigate]);
-
-  //Call api lấy danh sách xã của huyện
-  useEffect(() => {
+    if (!maTinh) {
+      setCommunelist([]);
+      return;
+    }
     const getCommunelist = async () => {
       try {
-        console.log('sau khi chon tinh xong thi chay vao day')
         const data = (await getCommunelistService(maTinh)) || [];
         const dataFormated = data.map((item) => {
           return {
@@ -150,7 +132,7 @@ function ApplyForAdmissionPage() {
   useEffect(() => {
     const getCityList = async () => {
       try {
-        const data = await getCityListOfSchoolService();
+        const data = (await getCityListOfSchoolService()) || [];
         const dataFormated = data.map((item) => {
           return {
             value: item?.maTinh,
@@ -165,8 +147,12 @@ function ApplyForAdmissionPage() {
     getCityList();
   }, [navigate]);
 
-  //Call api lấy danh sách huyện của school
+  //Call api lấy danh sách xã/phường của tỉnh cho Schools
   useEffect(() => {
+    if (!maTinhTHPT) {
+      setDistrictsOfSchool([]);
+      return;
+    }
     const getDistrictList = async () => {
       try {
         const data = (await getDistrictListOfSchoolService(maTinhTHPT)) || [];
@@ -186,6 +172,10 @@ function ApplyForAdmissionPage() {
 
   //Call api lấy danh sách school
   useEffect(() => {
+    if (!maTinhTHPT || !MaHuyenTHPT) {
+      setSchoolList([]);
+      return;
+    }
     const getSchoolList = async () => {
       try {
         const data = (await getSchoollistService(maTinhTHPT, MaHuyenTHPT)) || [];
@@ -716,7 +706,6 @@ function ApplyForAdmissionPage() {
                           name='MaTinh'
                           initValue={maTinh}
                           onChange={(value) => {
-                            setMaHuyen('');
                             setMaXa('');
                             formik.values.MaTinh = value;
                             // formik.values.MaQuanHuyen = '';

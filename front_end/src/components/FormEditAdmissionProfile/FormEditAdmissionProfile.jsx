@@ -16,7 +16,7 @@ import {
     from '~/components';
 import { UploadIcon, XSquareCloseIcon } from '~/components/Icon';
 import {
-    getNationListService, getCityListService, getDistrictListService, getCommunelistService,
+    getNationListService, getCityListService, getCommunelistService,
     getCityListOfSchoolService, getDistrictListOfSchoolService, getSchoollistService, getMajorListService, detailAdmissionService, updateInforProfileService, convertUrlImgToFileService
 } from '~/services';
 const cx = classnames.bind(styles);
@@ -44,7 +44,6 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
     const [nationList, setNationList] = useState([]);
     const [cityList, setCityList] = useState([]);
     const [citysOfSchool, setCitysOfSchool] = useState([]);
-    const [districtList, setDistrictList] = useState([]);
     const [districtsOfSchool, setDistrictsOfSchool] = useState([]);
     const [communelist, setCommunelist] = useState([]);
     const [schoolList, setSchoolList] = useState([]);
@@ -157,7 +156,6 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
             CCCD: Yup.string().required('Vui lòng nhập thông tin!')
                 .matches(/^\d{12}$/, 'CCCD không hợp lệ!'),
             MaTinh: Yup.string().required('Vui lòng chọn thông tin!'),
-            MaQuanHuyen: Yup.string().required('Vui lòng chọn thông tin!'),
             MaPhuongXa: Yup.string().required('Vui lòng chọn thông tin!'),
             MaTinhTruong: Yup.string().required('Vui lòng chọn thông tin!'),
             MaQuanHuyenTruong: Yup.string().required('Vui lòng chọn thông tin!'),
@@ -195,7 +193,7 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                             DanToc: inforDetail?.DanToc,
                             SDT: inforDetail?.SDT,
                             MaTinh: inforDetail?.MaTinh,
-                            MaQuanHuyen: inforDetail?.MaQuanHuyen,
+                            MaQuanHuyen: inforDetail?.MaQuanHuyen || '',
                             MaPhuongXa: inforDetail?.MaPhuongXa,
                             MaTinhTruong: inforDetail?.MaTinhTruong,
                             MaQuanHuyenTruong: inforDetail?.MaQuanHuyenTruong,
@@ -255,33 +253,23 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
         getCityList();
     }, [navigate]);
 
-    //Call api lấy danh sách huyện của tỉnh
+    //Call api lấy danh sách xã/phường của tỉnh
     let MaTinh = formik.values.MaTinh;
     useEffect(() => {
-        const getDistrictList = async () => {
-            try {
-                const data = (await getDistrictListService(MaTinh)) || [];
-                setDistrictList(data);
-            } catch (e) {
-                navigate('/500-ServerError');
-            }
-        };
-        getDistrictList();
-    }, [MaTinh, navigate]);
-
-    //Call api lấy danh sách xã của huyện
-    let MaQuanHuyen = formik.values.MaQuanHuyen;
-    useEffect(() => {
+        if (!MaTinh) {
+            setCommunelist([]);
+            return;
+        }
         const getCommunelist = async () => {
             try {
-                const data = (await getCommunelistService(MaQuanHuyen)) || [];
+                const data = (await getCommunelistService(MaTinh)) || [];
                 setCommunelist(data);
             } catch (e) {
                 navigate('/500-ServerError');
             }
         };
         getCommunelist();
-    }, [MaQuanHuyen, navigate]);
+    }, [MaTinh, navigate]);
 
     // Call api lấy danh sách thành phố của Schools
     useEffect(() => {
@@ -676,12 +664,12 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                                                 name='MaTinh'
                                                 id='Tinh'
                                                 className={cx('content-item-input')}
-                                                defaultValue={formik.values?.MaTinh}
+                                                value={formik.values?.MaTinh}
                                                 onChange={(e) => {
                                                     errors && (errors.MaTinh = '');
-                                                    formik.values.MaQuanHuyen = ''
-                                                    formik.values.MaPhuongXa = '';
-                                                    formik.handleChange(e)
+                                                    formik.setFieldValue('MaQuanHuyen', '');
+                                                    formik.setFieldValue('MaPhuongXa', '');
+                                                    formik.handleChange(e);
                                                 }}
                                             >
                                                 <option value=''
@@ -760,7 +748,7 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                                                     value=''
                                                     selected={formik?.values?.MaPhuongXa === ''}
                                                 >
-                                                    Chọn xã
+                                                    Chọn Xã / Phường
                                                 </option>
                                                 {communelist.map(commune => {
                                                     return (
@@ -884,7 +872,7 @@ function FormEditAdmissionProfile({ maHS, onCloseForm }) {
                                         }}
                                     >
                                         <option value='' selected={formik.values?.MaQuanHuyenTruong === ''}>
-                                            Chọn Quận / Huyện
+                                            Chọn Xã / Phường
                                         </option>
                                         {districtsOfSchool.map((district) => {
                                             return (

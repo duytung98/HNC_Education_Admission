@@ -13,19 +13,24 @@ export const getNationListService = async () => {
 
 export const getCityListService = async () => {
   try {
-    const url = request.apiUrlBaseHNC + request.apiCityHNC;
-    const res = await getHNC(url);
-    const data = res.data;
-    return data;
-  } catch (e) { }
+    const res = await getHNC(request.apiCityHNC);
+    return res?.data || [];
+  } catch (e) {
+    return [];
+  }
 };
 export const getCityListOfSchoolService = async () => {
   try {
-    const url = request.apiUrlBaseYHN + request.apiCitySchoolYHN;
-    const res = await getYHN(url);
-    const data = res.data;
-    return data;
-  } catch (e) { }
+    const res = await getHNC(request.apiCityHNC);
+    const data = res?.data || [];
+    return data.map((item) => ({
+      ...item,
+      maTinh: item?.ma,
+      tenTinhTP: item?.tenDonVi,
+    }));
+  } catch (e) {
+    return [];
+  }
 };
 
 export const getDistrictListService = async (maTinh) => {
@@ -37,33 +42,38 @@ export const getDistrictListService = async (maTinh) => {
 };
 
 export const getDistrictListOfSchoolService = async (maTinh) => {
+  if (!maTinh) return [];
   try {
-    const url = request.apiUrlBaseYHN + request.apiDistrictSchoolYHN + maTinh;
-    const res = await getYHN(url);
-    return res.data;
-  } catch (e) { }
+    const res = await getHNC(request.apiCommuneHNC + maTinh);
+    const data = res?.data || [];
+    return data.map((item) => ({
+      ...item,
+      maQH: item?.ma,
+      tenQH: item?.tenDonVi,
+    }));
+  } catch (e) {
+    return [];
+  }
 };
 
 export const getCommunelistService = async (maTinh) => {
+  if (!maTinh) return [];
   try {
-    const url = request.apiUrlBaseHNC + request.apiCommuneHNC + maTinh;
-    const res = await getHNC(url);
-    return res.data;
-
-  } catch (e) { }
+    const res = await getHNC(request.apiCommuneHNC + maTinh);
+    return res?.data || [];
+  } catch (e) {
+    return [];
+  }
 };
 
-export const getSchoollistService = async (maTinh, maHuyen) => {
+export const getSchoollistService = async (maTinh, maXa) => {
+  if (!maTinh || !maXa) return [];
   try {
-    const url =
-      request.apiUrlBaseYHN +
-      "/truong-thpt/maTinhTP/" +
-      maTinh +
-      "/maQuanHuyen/" +
-      maHuyen;
-    const res = await getYHN(url);
-    return res.data;
-  } catch (e) { }
+    const res = await getHNC(`${request.apiSchoolHNC}${maTinh}/${maXa}`);
+    return res?.data || [];
+  } catch (e) {
+    return [];
+  }
 };
 
 // Login and Logout

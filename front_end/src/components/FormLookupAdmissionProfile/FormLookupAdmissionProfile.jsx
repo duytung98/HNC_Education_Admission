@@ -145,9 +145,10 @@ function FormLookupAdmissionProfile() {
 
     // Call api lấy thông tin xã trong hộ khẩu thường trú
     useEffect(() => {
+        if (!data?.MaTinh) return;
         const getInforXa = async () => {
             try {
-                const list = await getCommunelistService(data?.MaQuanHuyen) || [];
+                const list = await getCommunelistService(data?.MaTinh) || [];
                 let check = false;
                 list.forEach((commune) => {
                     if (commune.ma === data?.MaPhuongXa) {
@@ -162,7 +163,7 @@ function FormLookupAdmissionProfile() {
             }
         }
         getInforXa();
-    }, [maHoSo, data?.MaPhuongXa, data?.MaQuanHuyen, navigate])
+    }, [maHoSo, data?.MaPhuongXa, data?.MaTinh, navigate])
 
     // Call api lấy thông tinh tỉnh của trường THPT mà học sinh học.
     useEffect(() => {

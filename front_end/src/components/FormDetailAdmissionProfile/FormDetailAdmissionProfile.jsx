@@ -7,7 +7,7 @@ import { Button, Image, NoImage } from '~/components';
 import { loginSuccess, userSelector } from '~/store';
 import {
     detailAdmissionService, getCityListService,
-    getDistrictListService, getCommunelistService,
+    getCommunelistService,
     getCityListOfSchoolService, getDistrictListOfSchoolService,
 }
     from '~/services';
@@ -26,7 +26,6 @@ const FormDetailAdmissionProfile = ({ maHS, onClose, onShowEdit, handleUpdateSta
     const [inforProfile, setInforProfile] = useState(null);
 
     const [tenTinh, setTenTinh] = useState('Trống');
-    const [tenHuyen, setTenHuyen] = useState('Trống');
     const [tenTinhTHPT, setTenTinhTHPT] = useState('Trống');
     const [tenHuyenTHPT, setTenHuyenTHPT] = useState('Trống');
     const [tenXa, setTenXa] = useState('Trống');
@@ -85,33 +84,12 @@ const FormDetailAdmissionProfile = ({ maHS, onClose, onShowEdit, handleUpdateSta
         }
     }, [maHS, inforProfile?.MaTinh, navigate])
 
-    // Call api lấy thông tin Huyện trong hộ khẩu thường trú;
-    useEffect(() => {
-        const getInforHuyen = async () => {
-            try {
-                const list = await getDistrictListService(inforProfile?.MaTinh) || [];
-                let check = false;
-                list.forEach((district) => {
-                    if (district.ma === inforProfile?.MaQuanHuyen) {
-                        check = true;
-                        setTenHuyen(district.tenDonVi);
-                        return;
-                    }
-                })
-                if (!check) setTenHuyen('Trống');
-            } catch (e) {
-                navigate('/500-ServerError');
-            }
-        }
-        getInforHuyen();
-    }, [maHS, inforProfile?.MaQuanHuyen, inforProfile?.MaTinh, navigate])
-
-
     // Call api lấy thông tin xã trong hộ khẩu thường trú
     useEffect(() => {
+        if (!inforProfile?.MaTinh) return;
         const getInforXa = async () => {
             try {
-                const list = await getCommunelistService(inforProfile?.MaQuanHuyen) || [];
+                const list = await getCommunelistService(inforProfile?.MaTinh) || [];
                 let check = false;
                 list.forEach((commune) => {
                     if (commune.ma === inforProfile?.MaPhuongXa) {
@@ -126,7 +104,7 @@ const FormDetailAdmissionProfile = ({ maHS, onClose, onShowEdit, handleUpdateSta
             }
         }
         getInforXa();
-    }, [maHS, inforProfile?.MaPhuongXa, inforProfile?.MaQuanHuyen, navigate])
+    }, [maHS, inforProfile?.MaPhuongXa, inforProfile?.MaTinh, navigate])
 
     // Call api lấy thông tinh tỉnh của trường THPT mà học sinh học.
     useEffect(() => {
